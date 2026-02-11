@@ -11,12 +11,12 @@ import java.util.*
 
 private val log = KotlinLogging.logger {}
 
-@Configuration
+//@Configuration
 class CloudStorageConfig(
   private val properties: GcpProperties,
 ) {
 
-  @Bean
+  // @Bean  // R2로 전환, 롤백 대비 주석 처리
   fun storage(): Storage {
     val storageBuilder = StorageOptions.newBuilder()
 

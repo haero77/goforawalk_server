@@ -10,7 +10,7 @@ import side.flab.goforawalk.app.support.image.ImageUploader
 
 private val log = KotlinLogging.logger {}
 
-@Component
+// @Component  // R2로 전환, 롤백 대비 주석 처리
 class GcpImageUploader(
   private val gcpProperties: GcpProperties,
   private val storage: Storage

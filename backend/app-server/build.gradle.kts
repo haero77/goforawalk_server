@@ -10,7 +10,7 @@ plugins {
 }
 
 group = "side.flab"
-version = "1.2.0" // index.adoc에 자동으로 연동
+version = "1.3.0" // index.adoc에 자동으로 연동
 
 java {
     toolchain {
@@ -57,9 +57,13 @@ dependencies {
     runtimeOnly("io.jsonwebtoken:jjwt-impl:0.12.6")
     runtimeOnly("io.jsonwebtoken:jjwt-jackson:0.12.6")
 
-    // GCP
+    // GCP (R2로 전환, 롤백 대비 의존성은 유지하되 @Component 주석 처리)
     implementation("com.google.cloud:google-cloud-storage") // https://spring.io/projects/spring-cloud-gcp
 //    implementation("org.springframework.cloud:spring-cloud-gcp-storage:1.2.8.RELEASE") // https://mvnrepository.com/artifact/com.google.cloud/spring-cloud-gcp-starter-storage/2.0.0
+
+    // AWS SDK v2 for S3 (R2 호환)
+    implementation(platform("software.amazon.awssdk:bom:2.28.23"))
+    implementation("software.amazon.awssdk:s3")
 
     /**
      * test
@@ -90,7 +94,7 @@ extra["ociSdkVersion"] = "3.68.0"
 dependencyManagement {
     imports {
         mavenBom("org.springframework.cloud:spring-cloud-dependencies:${property("springCloudVersion")}")
-        mavenBom("com.google.cloud:libraries-bom:26.59.0") // GCP BOM
+        mavenBom("com.google.cloud:libraries-bom:26.59.0") // GCP BOM (R2로 전환, 롤백 대비 의존성은 유지)
 
         mavenBom("com.oracle.oci.sdk:oci-java-sdk-bom:${property("ociSdkVersion")}")
     }
