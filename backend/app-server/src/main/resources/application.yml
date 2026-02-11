@@ -31,12 +31,21 @@ app:
     at-expiration-seconds: ${JWT_AT_EXPIRATION_SECONDS}
     rt-expiration-seconds: ${JWT_RT_EXPIRATION_SECONDS}
 
-gcp:
-  project-id: ${GCP_PROJECT_ID}
-  storage:
-    bucket: ${GCP_STORAGE_BUCKET}
-    credentials:
-      encoded-key: ${GCP_STORAGE_CREDENTIALS_ENCODED_KEY}
+# GCP 설정 주석 처리 (R2로 전환, 롤백 대비)
+#gcp:
+#  project-id: ${GCP_PROJECT_ID}
+#  storage:
+#    bucket: ${GCP_STORAGE_BUCKET}
+#    credentials:
+#      encoded-key: ${GCP_STORAGE_CREDENTIALS_ENCODED_KEY}
+
+# R2 설정
+r2:
+  account-id: ${R2_ACCOUNT_ID}
+  bucket-name: ${R2_BUCKET_NAME}
+  access-key-id: ${R2_ACCESS_KEY_ID}
+  secret-access-key: ${R2_SECRET_ACCESS_KEY}
+  public-domain: ${R2_PUBLIC_DOMAIN}
 
 sentry:
   dsn: ${SENTRY_DSN}
